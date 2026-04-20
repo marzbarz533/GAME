@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Racing Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- Title Screen -->
+    <div id="titleScreen" class="screen active">
+        <div class="title-container">
+            <h1 class="game-title">🏎️ NITRO STREET RACING</h1>
+            <p class="game-subtitle">Ultimate Multiplayer Racing Experience</p>
+            
+            <div class="title-buttons">
+                <input type="text" id="playerNameInput" placeholder="Enter your name" maxlength="20">
+                
+                <button id="singleplayerBtn" class="btn-large btn-primary">
+                    🎮 SINGLEPLAYER
+                </button>
+                
+                <button id="multiplayerBtn" class="btn-large btn-success">
+                    👥 MULTIPLAYER
+                </button>
+                
+                <button id="quitBtn" class="btn-large btn-danger">
+                    ❌ QUIT GAME
+                </button>
+            </div>
+            
+            <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Connecting to server...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <!-- HUD -->
+        <div class="hud">
+            <div class="hud-top">
+                <div class="speed-display">
+                    <div class="speed-value" id="speedValue">0</div>
+                    <div class="speed-label">km/h</div>
+                </div>
+                
+                <div class="score-display">
+                    <div>Score: <span id="hudScore">0</span></div>
+                    <div>Time: <span id="hudTime">0:00</span></div>
+                </div>
+                
+                <div class="minimap">
+                    <canvas id="minimapCanvas" width="150" height="150"></canvas>
+                </div>
+            </div>
+            
+            <div class="hud-bottom">
+                <div class="controls-info">
+                    <p>⬆⬇⬅➡ or WASD - Move | SPACE - Handbrake | ESC - Menu</p>
+                </div>
+                
+                <div class="players-online" id="playersOnline">
+                    Players: 1
+                </div>
+            </div>
+            
+            <div class="checkpoint-notif" id="checkpointNotif" style="display: none;">
+                ✓ CHECKPOINT HIT! +100 Points
+            </div>
+            
+            <div class="achievement-notif" id="achievementNotif" style="display: none;">
+                🏆 <span id="achievementText"></span>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="overlay-menu" style="display: none;">
+            <div class="menu-container">
+                <h2>PAUSED</h2>
+                <button id="resumeBtn" class="btn-menu">Resume</button>
+                <button id="leaderboardBtn" class="btn-menu">Leaderboard</button>
+                <button id="achievementsBtn" class="btn-menu">Achievements</button>
+                <button id="settingsBtn" class="btn-menu">Settings</button>
+                <button id="quitToMenuBtn" class="btn-menu btn-danger">Quit to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboardScreen" class="screen">
+        <div class="leaderboard-container">
+            <h2>LEADERBOARD</h2>
+            <table id="leaderboardTable" class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Score</th>
+                        <th>Races</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                </tbody>
+            </table>
+            <button id="backFromLeaderboardBtn" class="btn-large">Back</button>
+        </div>
+    </div>
+
+    <!-- Achievements Screen -->
+    <div id="achievementsScreen" class="screen">
+        <div class="achievements-container">
+            <h2>ACHIEVEMENTS</h2>
+            <div id="achievementsList" class="achievements-grid">
+            </div>
+            <button id="backFromAchievementsBtn" class="btn-large">Back</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="physics.js"></script>
+    <script src="input.js"></script>
+    <script src="networking.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
